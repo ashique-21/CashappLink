@@ -1,0 +1,659 @@
+/* ============================================================
+   NexPay — CashApp Green Numpad Theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg-page: #000000;
+  --color-primary: #00d632;
+  --color-primary-dark: #00b82b;
+  --color-primary-light: #33ff66;
+  --color-text-white: #ffffff;
+  --color-text-green-muted: rgba(255, 255, 255, 0.65);
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --transition-base: 200ms ease;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-page);
+  color: var(--color-text-white);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ---- Main Container (Phone-like card) ---- */
+.container {
+  width: 100%;
+  max-width: 420px;
+  background: #00D632;
+  border-radius: 36px;
+  padding: 16px 24px 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 60px rgba(0, 214, 50, 0.15),
+    0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtle noise texture overlay */
+.container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* Card Handle */
+.card-handle {
+  width: 40px;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  margin: 0 auto 20px;
+}
+
+/* ---- Header ---- */
+.header-section {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header-section h1 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--color-text-white);
+  margin-bottom: 10px;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgba(0, 0, 0, 0.2);
+  border: none;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+
+.badge-secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-text-white);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ---- Payment Method Box (Glassmorphic) ---- */
+.payment-method-box {
+  background: rgba(0, 0, 0, 0.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.cashapp-icon {
+  width: 52px;
+  height: 52px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cashapp-icon span {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cashapp-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.cashapp-icon svg path {
+  fill: #ffffff;
+}
+
+.method-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-white);
+  margin-bottom: 2px;
+}
+
+.method-status {
+  font-size: 13px;
+  color: var(--color-text-green-muted);
+  font-weight: 500;
+}
+
+/* ---- Amount Display ---- */
+.amount-display-section {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 8px 0;
+}
+
+.amount-value {
+  font-size: 60px;
+  font-weight: 900;
+  color: var(--color-text-white);
+  line-height: 1;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease;
+}
+
+.amount-value.bump {
+  transform: scale(1.03);
+}
+
+.amount-currency {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-green-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ---- Numeric Keypad ---- */
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 0 8px;
+}
+
+.numpad-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-white);
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font-family);
+  padding: 16px 0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.numpad-btn:hover {
+  background-color: rgba(0, 0, 0, 0.10);
+}
+
+.numpad-btn:active {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: scale(0.95);
+}
+
+.numpad-btn svg {
+  width: 28px;
+  height: 28px;
+  stroke: var(--color-text-white);
+  stroke-width: 2.5;
+  fill: none;
+}
+
+/* ---- Pay Button ---- */
+.pay-btn {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.22);
+  color: var(--color-text-white);
+  border: none;
+  border-radius: 100px;
+  padding: 18px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pay-btn:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.32);
+}
+
+.pay-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.pay-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---- General States ---- */
+.state {
+  display: none;
+}
+
+.state.active {
+  display: block;
+}
+
+.state-invoice {
+  text-align: center;
+  position: relative;
+  padding-top: 10px;
+}
+
+.invoice-summary {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.invoice-total {
+  font-size: 36px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+
+/* ---- Loading Overlay ---- */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 180, 60, 0.92);
+  backdrop-filter: blur(8px);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  border-radius: 36px;
+}
+
+.loading-overlay.active {
+  display: flex;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Toast ---- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---- Error Banner ---- */
+.error-banner {
+  background-color: rgba(255, 100, 100, 0.2);
+  color: #fecaca;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid rgba(255, 100, 100, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.error-banner.hidden {
+  display: none;
+}
+
+/* ---- QR Code State (kept for payment flow) ---- */
+.timer-badge {
+  background-color: rgba(255, 255, 200, 0.15);
+  border: 1px solid rgba(255, 240, 138, 0.3);
+  color: #fef08a;
+  border-radius: 100px;
+  padding: 10px 16px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
+}
+
+.timer-badge.expiring {
+  background-color: rgba(255, 100, 100, 0.15);
+  border-color: rgba(254, 202, 202, 0.3);
+  color: #fca5a5;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.amount-due-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-green-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.paying-amount-large {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--color-text-white);
+  margin-bottom: 4px;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.scan-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-green-muted);
+}
+
+.qr-frame-link {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.qr-frame {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.qr-frame img {
+  width: 320px;
+  height: 280px;
+  border-radius: 8px;
+}
+
+.qr-cashapp-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 180, 60, 0.9);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.qr-cashapp-logo span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-primary);
+  border-radius: 10px;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.invoice-details-box {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 24px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.detail-label-small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-green-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.detail-value-bold {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-white);
+}
+
+.detail-value-mono {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  color: var(--color-text-green-muted);
+}
+
+.badge-awaiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgba(255, 255, 200, 0.12);
+  border: 1px solid rgba(254, 240, 138, 0.3);
+  color: #fef08a;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.5px;
+}
+
+.btn-cashapp-icon {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-cashapp-icon span {
+  color: white;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.copy-invoice-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-green-muted);
+  cursor: pointer;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+
+.copy-invoice-btn:hover {
+  color: var(--color-text-white);
+}
+
+/* ---- Success State ---- */
+.state-success {
+  text-align: center;
+}
+
+.success-circle {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 24px;
+  color: white;
+}
+
+.success-title {
+  color: var(--color-text-white);
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.success-subtitle {
+  color: var(--color-text-green-muted);
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+
+.success-details {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 32px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  color: var(--color-text-green-muted);
+  font-weight: 500;
+}
+
+.detail-value {
+  font-weight: 600;
+  color: var(--color-text-white);
+}
+
+.status-paid {
+  color: var(--color-primary-light);
+}
+
+/* ---- Hidden utility ---- */
+.hidden {
+  display: none !important;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 440px) {
+  .container {
+    border-radius: 28px;
+    padding: 14px 18px 24px;
+  }
+
+  .amount-value {
+    font-size: 60px;
+  }
+
+  .numpad-btn {
+    font-size: 24px;
+    padding: 14px 0;
+  }
+}
